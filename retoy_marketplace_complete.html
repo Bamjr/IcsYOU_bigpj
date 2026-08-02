@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ReToy Marketplace</title>
+<style>
+:root{
+  --green:#147653;
+  --green-dark:#0d5a3f;
+  --green-soft:#eaf7f0;
+  --green-pale:#f4fbf7;
+  --text:#1f2b26;
+  --muted:#728078;
+  --line:#e0e8e3;
+  --bg:#f7faf8;
+  --white:#fff;
+  --orange:#f4ad45;
+  --red:#db625e;
+  --shadow:0 12px 32px rgba(26,78,56,.08);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:Inter,"Noto Sans Thai",system-ui,-apple-system,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+a{color:inherit}
+img{max-width:100%}
+.container{width:min(1440px,calc(100% - 32px));margin:auto}
+.hidden{display:none!important}
+
+/* HEADER */
+.header{
+  position:sticky;
+  top:0;
+  z-index:40;
+  background:rgba(255,255,255,.96);
+  backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+}
+.header-main{
+  min-height:76px;
+  display:grid;
+  grid-template-columns:230px minmax(240px,1fr) auto;
+  gap:24px;
+  align-items:center;
+}
+.logo{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  min-width:0;
+}
+.logo-mark{
+  width:44px;height:44px;border-radius:14px;
+  display:grid;place-items:center;
+  background:linear-gradient(135deg,#76c990,#1a865d);
+  color:#fff;font-size:24px;flex:0 0 auto;
+}
+.logo strong{display:block;color:var(--green);font-size:25px;line-height:1}
+.logo small{font-size:10px;color:var(--muted);white-space:nowrap}
+.search-box{
+  height:46px;
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:0 13px;
+  display:flex;
+  align-items:center;
+  gap:8px;
+  background:#fff;
+}
+.search-box input{
+  border:0;outline:0;background:transparent;width:100%;min-width:0;
+}
+.search-box button{border:0;background:transparent;font-size:20px}
+.header-actions{display:flex;align-items:center;gap:18px}
+.header-action{
+  border:0;background:transparent;
+  display:flex;align-items:center;gap:7px;
+  color:var(--text);font-size:13px;font-weight:800;
+  position:relative;white-space:nowrap;
+}
+.header-action .icon{font-size:20px}
+.dot{
+  width:17px;height:17px;border-radius:50%;
+  background:#ef5350;color:#fff;
+  display:grid;place-items:center;
+  font-size:9px;position:absolute;top:-7px;left:14px;
+}
+.navbar{border-top:1px solid #f1f4f2}
+.nav-row{min-height:61px;display:flex;align-items:center;gap:28px}
+.category-btn,.sell-button{
+  border:0;border-radius:11px;padding:12px 18px;font-weight:900;
+}
+.category-btn,.sell-button{background:var(--green);color:#fff}
+.nav-links{display:flex;gap:28px;align-items:center}
+.nav-links button{
+  border:0;background:transparent;font-size:13px;font-weight:800;padding:20px 0;
+}
+.nav-links button.active{color:var(--green);border-bottom:3px solid var(--green)}
+.sell-button{margin-left:auto;padding-inline:25px}
+.mobile-menu-btn{display:none;border:0;background:transparent;font-size:25px}
+
+/* LAYOUT */
+.page{padding:22px 0 60px}
+.layout{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) 370px;
+  gap:22px;
+  align-items:start;
+}
+.main-column{min-width:0}
+.section{margin-bottom:30px}
+.section-header{
+  display:flex;justify-content:space-between;align-items:end;gap:16px;
+  margin-bottom:15px;
+}
+.section-header h2{font-size:23px;margin:0}
+.section-header p{margin:5px 0 0;color:var(--muted);font-size:13px}
+.link-button{
+  border:0;background:transparent;color:var(--green);
+  font-size:13px;font-weight:900;white-space:nowrap;
+}
+
+/* FILTER BAR */
+.filter-bar{
+  background:#fff;border:1px solid var(--line);border-radius:16px;
+  padding:12px;display:grid;grid-template-columns:1fr 180px 160px auto;
+  gap:10px;margin-bottom:16px;box-shadow:0 6px 18px rgba(26,78,56,.04)
+}
+.filter-bar input,.filter-bar select{
+  border:1px solid var(--line);border-radius:11px;padding:11px 12px;outline:none;min-width:0;
+}
+.filter-bar button{
+  border:0;border-radius:11px;background:var(--green);color:#fff;
+  padding:0 18px;font-weight:900;
+}
+
+/* SHOP CARDS */
+.shop-grid{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:14px;
+}
+.shop-card{
+  min-width:0;
+  background:#fff;border:1px solid var(--line);
+  border-radius:18px;padding:15px;
+  display:flex;flex-direction:column;
+  box-shadow:0 7px 22px rgba(26,78,56,.05);
+  transition:.2s;
+  position:relative;
+  overflow:hidden;
+}
+.shop-card:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.recommend{
+  position:absolute;left:10px;top:10px;
+  background:#69b87a;color:#fff;
+  padding:5px 8px;border-radius:999px;
+  font-size:10px;font-weight:900;
+}
+.shop-avatar{
+  width:78px;height:78px;border-radius:50%;
+  margin:5px auto 12px;display:grid;place-items:center;
+  font-size:40px;flex:0 0 auto;
+}
+.bg1{background:#eaf5eb}.bg2{background:#fff1df}.bg3{background:#e2f4fb}.bg4{background:#fae9ef}
+.shop-card h3{
+  margin:0;text-align:center;font-size:15px;
+  min-height:42px;display:flex;align-items:center;justify-content:center;
+  overflow-wrap:anywhere;
+}
+.rating,.reply{text-align:center;color:var(--muted);font-size:11px}
+.rating{margin-top:7px}.rating b{color:var(--orange)}
+.reply{padding:10px 0 13px;border-bottom:1px solid var(--line)}
+.price-area{padding:12px 0}
+.price-area small{display:block;color:var(--muted);font-size:11px}
+.price-area strong{display:block;color:var(--green);font-size:20px;margin-top:3px}
+.shop-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:auto}
+.shop-actions button{
+  border-radius:10px;padding:10px 8px;font-size:12px;font-weight:900;
+  min-width:0;
+}
+.secondary-action{border:1px solid var(--line);background:#fff}
+.primary-action{border:0;background:var(--green-soft);color:var(--green)}
+
+/* CATEGORY */
+.category-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:11px}
+.category-card{
+  border:1px solid var(--line);background:#fff;border-radius:14px;
+  padding:13px;display:flex;align-items:center;gap:10px;text-align:left;
+  min-width:0;
+}
+.category-card:hover{border-color:#91c7ad;background:var(--green-pale)}
+.category-icon{
+  width:44px;height:44px;border-radius:12px;background:var(--green-soft);
+  display:grid;place-items:center;font-size:24px;flex:0 0 auto;
+}
+.category-card b,.category-card small{display:block;overflow-wrap:anywhere}
+.category-card b{font-size:13px}.category-card small{font-size:10px;color:var(--muted);margin-top:3px}
+
+/* PRODUCT CARDS */
+.product-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.product-card{
+  border:1px solid var(--line);background:#fff;border-radius:17px;
+  overflow:hidden;display:grid;grid-template-columns:minmax(120px,44%) 1fr;
+  min-width:0;min-height:175px;
+}
+.product-visual{
+  position:relative;display:grid;place-items:center;font-size:66px;min-width:0;
+}
+.p1{background:linear-gradient(145deg,#f9bad0,#f7e1e9)}
+.p2{background:linear-gradient(145deg,#cdb083,#f0dfbe)}
+.p3{background:linear-gradient(145deg,#eee3ce,#fff)}
+.grade{
+  position:absolute;right:8px;top:8px;background:#72b782;color:#fff;
+  border-radius:999px;padding:5px 8px;font-size:10px;font-weight:900;
+}
+.grade.warn{background:#d7a148}
+.product-content{padding:15px;min-width:0}
+.product-content h3{font-size:14px;margin:0 0 7px;overflow-wrap:anywhere}
+.product-content p{font-size:11px;color:var(--muted);line-height:1.5;margin:0 0 17px}
+.product-content small{color:var(--muted);font-size:10px}
+.product-content strong{display:block;color:var(--green);font-size:19px;margin-top:3px}
+
+/* SIDEBAR */
+.sidebar{display:grid;gap:16px;position:sticky;top:158px}
+.side-card{
+  background:#fff;border:1px solid var(--line);border-radius:17px;
+  padding:19px;box-shadow:0 5px 18px rgba(26,78,56,.04);
+  min-width:0;
+}
+.side-card h3{font-size:18px;margin:0 0 6px}
+.side-card p{font-size:12px;color:var(--muted);line-height:1.55;margin:0 0 14px}
+.mode-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:13px}
+.mode-tabs button{
+  border:1px solid var(--line);border-radius:10px;background:#fff;padding:10px;
+  font-size:11px;font-weight:900;
+}
+.mode-tabs button.active{background:var(--green-soft);color:var(--green);border-color:#8bc4aa}
+.upload-zone{
+  border:1.5px dashed #9dbbad;border-radius:13px;padding:17px;
+  text-align:center;background:var(--green-pale)
+}
+.upload-zone.drag{background:#e1f4e8;border-color:var(--green)}
+.upload-zone .camera{font-size:31px}
+.upload-zone b{display:block;font-size:13px;margin-top:7px}
+.upload-zone small{display:block;color:var(--muted);font-size:10px;margin:4px 0 10px}
+.upload-zone button{
+  border:0;background:var(--green);color:#fff;border-radius:9px;
+  padding:9px 12px;font-size:11px;font-weight:900;
+}
+.preview-wrap{display:none;position:relative;margin-top:11px}
+.preview-wrap img{width:100%;height:185px;object-fit:cover;border-radius:12px}
+.remove-image{
+  position:absolute;right:8px;top:8px;width:31px;height:31px;border-radius:50%;
+  border:0;background:rgba(0,0,0,.65);color:#fff;
+}
+.manual-form{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.field{display:flex;flex-direction:column;gap:5px;min-width:0}
+.field.full{grid-column:1/-1}
+.field label{font-size:10px;color:var(--muted);font-weight:900}
+.field input,.field select,.field textarea{
+  border:1px solid var(--line);border-radius:10px;padding:10px;outline:none;min-width:0;background:#fff;
+}
+.field textarea{resize:vertical;min-height:70px}
+.evaluate-button{
+  width:100%;border:0;background:var(--green);color:#fff;border-radius:11px;
+  padding:13px;font-weight:900;margin-top:12px;
+}
+.evaluate-button:disabled{opacity:.55;cursor:not-allowed}
+.helper{font-size:10px;color:var(--muted);margin-top:9px;line-height:1.5}
+.benefit{background:linear-gradient(145deg,#effaf4,#e8f4e9)}
+.benefit ul{list-style:none;margin:12px 0 0;padding:0}
+.benefit li{font-size:12px;margin:10px 0}
+.benefit li:before{content:"✓";color:var(--green);font-weight:900;margin-right:8px}
+
+/* MODAL */
+.modal{
+  display:none;position:fixed;inset:0;z-index:100;
+  background:rgba(8,24,17,.56);padding:18px;
+  place-items:center;
+}
+.modal.show{display:grid}
+.modal-panel{
+  width:min(600px,100%);max-height:calc(100vh - 36px);overflow:auto;
+  background:#fff;border-radius:20px;box-shadow:0 24px 80px rgba(0,0,0,.22)
+}
+.modal-head{
+  padding:17px 19px;border-bottom:1px solid var(--line);
+  display:flex;justify-content:space-between;align-items:center;gap:15px;
+}
+.modal-head h3{margin:0}.close-btn{border:0;background:#f1f4f2;border-radius:50%;width:34px;height:34px}
+.modal-body{padding:19px}
+.result-summary{
+  display:grid;grid-template-columns:90px 1fr auto;gap:15px;align-items:center;
+  padding:16px;background:linear-gradient(145deg,#eef9f3,#fff9ed);
+  border-radius:15px;
+}
+.grade-circle{
+  width:80px;height:80px;border-radius:50%;display:grid;place-items:center;
+  background:var(--green);color:#fff;font-size:30px;font-weight:900;
+}
+.result-summary h3{margin:0 0 4px}.result-summary p{margin:0;color:var(--muted);font-size:12px}
+.result-price{text-align:right}.result-price small{display:block;color:var(--muted);font-size:10px}.result-price strong{font-size:25px;color:var(--green)}
+.result-tags{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0}
+.result-tags span{font-size:10px;padding:6px 8px;border-radius:999px;background:var(--green-soft);color:var(--green);font-weight:900}
+.offer-list{display:grid;gap:9px}
+.offer{
+  border:1px solid var(--line);border-radius:13px;padding:12px;
+  display:grid;grid-template-columns:42px 1fr auto;gap:10px;align-items:center;
+}
+.offer-icon{width:42px;height:42px;border-radius:11px;background:var(--green-soft);display:grid;place-items:center}
+.offer h4{margin:0;font-size:13px}.offer p{margin:3px 0 0;color:var(--muted);font-size:10px}
+.offer-price{text-align:right}.offer-price strong{display:block;color:var(--green)}.offer-price button{border:0;background:var(--green);color:#fff;border-radius:8px;padding:7px 9px;font-size:10px;font-weight:900;margin-top:5px}
+.loading{text-align:center;padding:35px}
+.spinner{width:43px;height:43px;border-radius:50%;border:4px solid var(--green-soft);border-top-color:var(--green);animation:spin .8s linear infinite;margin:auto}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* CHAT */
+.chat-panel{width:min(470px,100%)}
+.chat-messages{height:290px;background:#f5f8f6;padding:15px;overflow:auto}
+.bubble{max-width:80%;padding:10px 12px;border-radius:13px;margin-bottom:8px;font-size:12px;line-height:1.5}
+.them{background:#fff;border:1px solid var(--line)}.me{background:var(--green);color:#fff;margin-left:auto}
+.chat-compose{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line)}
+.chat-compose input{flex:1;min-width:0;border:1px solid var(--line);border-radius:10px;padding:11px}
+.chat-compose button{border:0;background:var(--green);color:#fff;border-radius:10px;padding:0 16px;font-weight:900}
+
+/* TOAST */
+.toast{
+  position:fixed;right:20px;bottom:20px;z-index:130;
+  background:#17231e;color:#fff;padding:12px 15px;border-radius:12px;
+  box-shadow:var(--shadow);font-size:12px;display:none;
+}
+.toast.show{display:block}
+
+@media(max-width:1250px){
+  .shop-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .category-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .header-main{grid-template-columns:210px 1fr}
+  .header-actions{display:none}
+}
+@media(max-width:980px){
+  .layout{grid-template-columns:1fr}
+  .sidebar{position:static;grid-template-columns:1fr 1fr}
+  .sidebar .side-card:first-child{grid-column:1/-1}
+  .product-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:760px){
+  .header-main{grid-template-columns:1fr auto;gap:12px;padding:12px 0}
+  .search-box{grid-column:1/-1;grid-row:2}
+  .mobile-menu-btn{display:block}
+  .navbar{display:none}.navbar.open{display:block}
+  .nav-row{align-items:stretch;flex-direction:column;gap:0;padding:10px 0}
+  .category-btn,.sell-button{width:100%;margin:5px 0}
+  .nav-links{flex-direction:column;gap:0;align-items:stretch}
+  .nav-links button{text-align:left;padding:12px;border-bottom:1px solid var(--line)}
+  .nav-links button.active{border-bottom:1px solid var(--line)}
+  .filter-bar{grid-template-columns:1fr 1fr}
+  .filter-bar input{grid-column:1/-1}
+  .filter-bar button{padding:12px}
+  .shop-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .product-grid{grid-template-columns:1fr}
+  .sidebar{grid-template-columns:1fr}
+  .sidebar .side-card:first-child{grid-column:auto}
+}
+@media(max-width:520px){
+  .container{width:min(100% - 20px,1440px)}
+  .logo small{display:none}
+  .shop-grid,.category-grid{grid-template-columns:1fr}
+  .filter-bar{grid-template-columns:1fr}
+  .filter-bar input{grid-column:auto}
+  .shop-actions{grid-template-columns:1fr}
+  .manual-form{grid-template-columns:1fr}.field.full{grid-column:auto}
+  .product-card{grid-template-columns:120px 1fr}
+  .result-summary{grid-template-columns:70px 1fr}
+  .grade-circle{width:66px;height:66px}
+  .result-price{grid-column:1/-1;text-align:left}
+  .offer{grid-template-columns:42px 1fr}.offer-price{grid-column:1/-1;text-align:left;display:flex;justify-content:space-between;align-items:center}
+}
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="container header-main">
+    <div class="logo">
+      <div class="logo-mark">♻</div>
+      <div><strong>ReToy</strong><small>เปลี่ยนของเล่นเก่า ให้มีมูลค่าอีกครั้ง</small></div>
+    </div>
+
+    <div class="search-box">
+      <input id="globalSearch" placeholder="ค้นหาร้านหรือประเภทของเล่น">
+      <button onclick="runGlobalSearch()">⌕</button>
+    </div>
+
+    <div class="header-actions">
+      <button class="header-action" onclick="showToast('ยังไม่มีประกาศใหม่')"><span class="icon">📋</span>ประกาศ</button>
+      <button class="header-action" onclick="openChat('ศูนย์ช่วยเหลือ ReToy')"><span class="icon">💬</span>แชท</button>
+      <button class="header-action" onclick="showToast('มีการแจ้งเตือน 2 รายการ')"><span class="icon">🔔</span><i class="dot">2</i>แจ้งเตือน</button>
+      <button class="header-action" onclick="showToast('เมนูบัญชียังเป็นข้อมูลตัวอย่าง')"><span class="icon">👤</span>ของฉัน</button>
+    </div>
+
+    <button class="mobile-menu-btn" onclick="toggleMobileMenu()">☰</button>
+  </div>
+
+  <div class="navbar" id="navbar">
+    <div class="container nav-row">
+      <button class="category-btn" onclick="document.getElementById('categories').scrollIntoView()">หมวดหมู่สินค้า⌄</button>
+      <nav class="nav-links">
+        <button class="active" onclick="scrollTopPage(this)">หน้าหลัก</button>
+        <button onclick="goTo('shops',this)">ร้านรับซื้อ</button>
+        <button onclick="openHowTo(this)">วิธีขายของเล่น</button>
+        <button onclick="showToast('หน้าเกี่ยวกับเรากำลังพัฒนา')">เกี่ยวกับเรา</button>
+        <button onclick="showToast('หน้ารีวิวกำลังพัฒนา')">รีวิวจากผู้ขาย</button>
+      </nav>
+      <button class="sell-button" onclick="focusEstimator()">+ ลงขายของเล่น</button>
+    </div>
+  </div>
+</header>
+
+<main class="page">
+  <div class="container layout">
+
+    <div class="main-column">
+
+      <section class="section" id="shops">
+        <div class="section-header">
+          <div>
+            <h2>ร้านรับซื้อแนะนำ</h2>
+            <p>ค้นหาและเปรียบเทียบร้านที่รับซื้อของเล่นประเภทต่าง ๆ</p>
+          </div>
+          <button class="link-button" onclick="resetFilters()">ดูทั้งหมด ›</button>
+        </div>
+
+        <div class="filter-bar">
+          <input id="shopSearch" placeholder="ค้นหาชื่อร้านหรือของเล่น">
+          <select id="categoryFilter">
+            <option value="all">ทุกหมวดหมู่</option>
+            <option value="squishy">สกุชชี่</option>
+            <option value="wood">ของเล่นไม้</option>
+            <option value="doll">ตุ๊กตา</option>
+            <option value="plastic">ของเล่นพลาสติก</option>
+          </select>
+          <select id="sortFilter">
+            <option value="recommended">เรียงตามแนะนำ</option>
+            <option value="high">ราคาสูงสุดก่อน</option>
+            <option value="rating">คะแนนสูงสุดก่อน</option>
+          </select>
+          <button onclick="filterShops()">ค้นหา</button>
+        </div>
+
+        <div class="shop-grid" id="shopGrid">
+          <article class="shop-card" data-name="Squishy House" data-cat="squishy doll" data-max="180" data-rating="4.9">
+            <span class="recommend">แนะนำ</span>
+            <div class="shop-avatar bg1">🐻</div>
+            <h3>Squishy House</h3>
+            <div class="rating"><b>★</b> 4.9 (120 รีวิว)</div>
+            <div class="reply">ตอบกลับภายใน 15 นาที</div>
+            <div class="price-area"><small>เรทราคารับซื้อ</small><strong>฿85 – ฿180</strong></div>
+            <div class="shop-actions">
+              <button class="secondary-action" onclick="showShopDetail('Squishy House','รับซื้อสกุชชี่และตุ๊กตาสภาพดีถึงปานกลาง','฿85 – ฿180')">รายละเอียด</button>
+              <button class="primary-action" onclick="openChat('Squishy House')">ทักร้าน</button>
+            </div>
+          </article>
+
+          <article class="shop-card" data-name="WoodToy Studio" data-cat="wood" data-max="320" data-rating="4.8">
+            <div class="shop-avatar bg2">🚂</div>
+            <h3>WoodToy Studio</h3>
+            <div class="rating"><b>★</b> 4.8 (98 รีวิว)</div>
+            <div class="reply">ตอบกลับภายใน 30 นาที</div>
+            <div class="price-area"><small>เรทราคารับซื้อ</small><strong>฿90 – ฿320</strong></div>
+            <div class="shop-actions">
+              <button class="secondary-action" onclick="showShopDetail('WoodToy Studio','เชี่ยวชาญของเล่นไม้ งานซ่อม และของสะสม','฿90 – ฿320')">รายละเอียด</button>
+              <button class="primary-action" onclick="openChat('WoodToy Studio')">ทักร้าน</button>
+            </div>
+          </article>
+
+          <article class="shop-card" data-name="Circular Play Hub" data-cat="plastic doll" data-max="210" data-rating="4.7">
+            <div class="shop-avatar bg3">🤖</div>
+            <h3>Circular Play Hub</h3>
+            <div class="rating"><b>★</b> 4.7 (76 รีวิว)</div>
+            <div class="reply">ตอบกลับภายใน 1 ชั่วโมง</div>
+            <div class="price-area"><small>เรทราคารับซื้อ</small><strong>฿60 – ฿210</strong></div>
+            <div class="shop-actions">
+              <button class="secondary-action" onclick="showShopDetail('Circular Play Hub','รับซื้อของเล่นพลาสติก ตุ๊กตา และสินค้ายกกอง','฿60 – ฿210')">รายละเอียด</button>
+              <button class="primary-action" onclick="openChat('Circular Play Hub')">ทักร้าน</button>
+            </div>
+          </article>
+
+          <article class="shop-card" data-name="RePlay Factory" data-cat="squishy plastic" data-max="120" data-rating="4.6">
+            <div class="shop-avatar bg4">🦖</div>
+            <h3>RePlay Factory</h3>
+            <div class="rating"><b>★</b> 4.6 (51 รีวิว)</div>
+            <div class="reply">ตอบกลับภายใน 1 ชั่วโมง</div>
+            <div class="price-area"><small>เรทราคารับซื้อ</small><strong>฿30 – ฿120</strong></div>
+            <div class="shop-actions">
+              <button class="secondary-action" onclick="showShopDetail('RePlay Factory','รับสินค้ามีตำหนิสำหรับซ่อมและคัดแยกวัสดุ','฿30 – ฿120')">รายละเอียด</button>
+              <button class="primary-action" onclick="openChat('RePlay Factory')">ทักร้าน</button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="categories">
+        <div class="section-header">
+          <div><h2>หมวดหมู่ของเล่นยอดนิยม</h2><p>เลือกหมวดเพื่อกรองร้านรับซื้อ</p></div>
+        </div>
+        <div class="category-grid">
+          <button class="category-card" onclick="quickCategory('squishy')"><span class="category-icon">🐷</span><span><b>สกุชชี่</b><small>1,243 ร้าน</small></span></button>
+          <button class="category-card" onclick="quickCategory('wood')"><span class="category-icon">🚂</span><span><b>ของเล่นไม้</b><small>845 ร้าน</small></span></button>
+          <button class="category-card" onclick="quickCategory('doll')"><span class="category-icon">🧸</span><span><b>ตุ๊กตา</b><small>1,102 ร้าน</small></span></button>
+          <button class="category-card" onclick="showToast('หมวดฟิกเกอร์จะเพิ่มในเวอร์ชันถัดไป')"><span class="category-icon">🦸</span><span><b>ฟิกเกอร์</b><small>689 ร้าน</small></span></button>
+          <button class="category-card" onclick="quickCategory('plastic')"><span class="category-icon">🤖</span><span><b>ของเล่นพลาสติก</b><small>412 ร้าน</small></span></button>
+          <button class="category-card" onclick="focusEstimator()"><span class="category-icon">✨</span><span><b>ไม่แน่ใจหมวด</b><small>ให้ AI ช่วยดู</small></span></button>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-header">
+          <div><h2>สินค้าที่ประเมินล่าสุด</h2><p>ตัวอย่างผลประเมินราคาจากผู้ขายรายอื่น</p></div>
+          <button class="link-button" onclick="showToast('ยังไม่มีรายการเพิ่มเติม')">ดูทั้งหมด ›</button>
+        </div>
+
+        <div class="product-grid">
+          <article class="product-card">
+            <div class="product-visual p1">🐰<span class="grade">เกรด B+</span></div>
+            <div class="product-content"><h3>สกุชชี่ขนมปังนุ่ม</h3><p>มีรอยยุบเล็กน้อย สีอยู่ในสภาพดี</p><small>ราคาโดยประมาณ</small><strong>฿90 – ฿120</strong></div>
+          </article>
+          <article class="product-card">
+            <div class="product-visual p2">🚂<span class="grade">เกรด A-</span></div>
+            <div class="product-content"><h3>ของเล่นไม้รถไฟ</h3><p>สภาพสมบูรณ์ มีรอยใช้งานเล็กน้อย</p><small>ราคาโดยประมาณ</small><strong>฿100 – ฿130</strong></div>
+          </article>
+          <article class="product-card">
+            <div class="product-visual p3">🧸<span class="grade warn">เกรด C+</span></div>
+            <div class="product-content"><h3>ตุ๊กตาหมีตัวเล็ก</h3><p>มีคราบและสีซีดบางจุด</p><small>ราคาโดยประมาณ</small><strong>฿40 – ฿70</strong></div>
+          </article>
+        </div>
+      </section>
+
+    </div>
+
+    <aside class="sidebar" id="estimator">
+
+      <section class="side-card">
+        <h3>ประเมินราคาของเล่น</h3>
+        <p>อัปโหลดรูปเพื่อให้ AI จำลองการตรวจสภาพ หรือกรอกข้อมูลเองโดยไม่ต้องอัปโหลดรูป</p>
+
+        <div class="mode-tabs">
+          <button id="manualTab" class="active" onclick="setMode('manual')">กรอกข้อมูลเอง</button>
+          <button id="imageTab" onclick="setMode('image')">ใช้รูปภาพ AI</button>
+        </div>
+
+        <div id="imageMode" class="hidden">
+          <div class="upload-zone" id="uploadZone">
+            <div class="camera">📷</div>
+            <b>อัปโหลดรูปของเล่น</b>
+            <small>AI จะจำลองการตรวจประเภทและตำหนิจากภาพ</small>
+            <button onclick="document.getElementById('imageInput').click()">เลือกรูปสินค้า</button>
+            <input id="imageInput" type="file" accept="image/*" hidden>
+          </div>
+          <div class="preview-wrap" id="previewWrap">
+            <img id="imagePreview" alt="ตัวอย่างสินค้า">
+            <button class="remove-image" onclick="removeImage()">×</button>
+          </div>
+        </div>
+
+        <div class="manual-form" style="margin-top:13px">
+          <div class="field full">
+            <label>ประเภทสินค้า</label>
+            <select id="itemType">
+              <option value="squishy">สกุชชี่</option>
+              <option value="wood">ของเล่นไม้</option>
+              <option value="doll">ตุ๊กตา</option>
+              <option value="plastic">ของเล่นพลาสติก</option>
+              <option value="figure">ฟิกเกอร์</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label>อายุสินค้า</label>
+            <select id="itemAge">
+              <option value="new">ต่ำกว่า 1 ปี</option>
+              <option value="mid" selected>1–3 ปี</option>
+              <option value="old">มากกว่า 3 ปี</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label>ขนาด</label>
+            <select id="itemSize">
+              <option value="small">เล็ก</option>
+              <option value="medium" selected>กลาง</option>
+              <option value="large">ใหญ่</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label>ความเยิน / รูปทรง</label>
+            <select id="deform">
+              <option value="none">ไม่เยิน</option>
+              <option value="light" selected>ยุบเล็กน้อย</option>
+              <option value="medium">ยุบหลายจุด</option>
+              <option value="heavy">เสียรูปมาก</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label>สีและพื้นผิว</label>
+            <select id="surface">
+              <option value="good">สีชัด ไม่มีคราบ</option>
+              <option value="light" selected>ซีดหรือมีรอยเล็กน้อย</option>
+              <option value="medium">ซีดและมีคราบบางจุด</option>
+              <option value="poor">สีเสียหรือมีคราบมาก</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label>ชิ้นส่วน</label>
+            <select id="parts">
+              <option value="complete" selected>ครบทุกชิ้น</option>
+              <option value="minor">ขาดชิ้นเล็กน้อย</option>
+              <option value="major">ขาดชิ้นสำคัญ</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label>กลิ่น</label>
+            <select id="smell">
+              <option value="none" selected>ไม่มีกลิ่น</option>
+              <option value="light">มีกลิ่นเล็กน้อย</option>
+              <option value="strong">มีกลิ่นชัดเจน</option>
+            </select>
+          </div>
+
+          <div class="field full">
+            <label>รายละเอียดเพิ่มเติม</label>
+            <textarea id="details" placeholder="เช่น มีรอยปากกาด้านหลัง หรือยังมีกล่องเดิม"></textarea>
+          </div>
+        </div>
+
+        <button class="evaluate-button" id="evaluateBtn" onclick="evaluateItem()">ประเมินเกรดและราคา</button>
+        <div class="helper" id="modeHelper">โหมดนี้ใช้ข้อมูลที่กรอกเพื่อประเมินเกรดเบื้องต้น โดยไม่จำเป็นต้องมีรูปภาพ</div>
+      </section>
+
+      <section class="side-card benefit">
+        <h3>ขายง่าย ได้ราคาดี</h3>
+        <ul>
+          <li>เลือกประเมินจากข้อมูลหรือรูปภาพได้</li>
+          <li>ระบบเรียงร้านจากราคาสูงสุด</li>
+          <li>แชทและต่อรองกับร้านโดยตรง</li>
+          <li>รู้เหตุผลที่สินค้าถูกลดราคา</li>
+        </ul>
+      </section>
+
+    </aside>
+  </div>
+</main>
+
+<!-- RESULT MODAL -->
+<div class="modal" id="resultModal">
+  <div class="modal-panel">
+    <div class="modal-head">
+      <div><h3>ผลประเมินสินค้า</h3><small id="resultMethod" style="color:var(--muted)">ประเมินจากข้อมูลที่กรอก</small></div>
+      <button class="close-btn" onclick="closeModal('resultModal')">×</button>
+    </div>
+    <div class="modal-body">
+      <div id="resultLoading" class="loading">
+        <div class="spinner"></div>
+        <h3>กำลังประเมินสินค้า</h3>
+        <p style="color:var(--muted);font-size:12px">วิเคราะห์เกรด ตำหนิ และเรทราคารับซื้อของแต่ละร้าน</p>
+      </div>
+
+      <div id="resultContent" class="hidden">
+        <div class="result-summary">
+          <div class="grade-circle" id="resultGrade">B+</div>
+          <div>
+            <h3 id="resultTitle">สภาพดี มีตำหนิเล็กน้อย</h3>
+            <p id="resultDescription">เหมาะสำหรับขายต่อหรือส่งให้ร้านคัดแยก</p>
+          </div>
+          <div class="result-price"><small>ราคาสูงสุดที่คาดการณ์</small><strong id="resultMax">฿120</strong></div>
+        </div>
+
+        <div class="result-tags" id="resultTags"></div>
+        <h3 style="font-size:15px;margin:18px 0 10px">ร้านที่ให้ราคาดีที่สุด</h3>
+        <div class="offer-list" id="offerList"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SHOP DETAIL -->
+<div class="modal" id="shopModal">
+  <div class="modal-panel">
+    <div class="modal-head"><h3 id="shopDetailName">รายละเอียดร้าน</h3><button class="close-btn" onclick="closeModal('shopModal')">×</button></div>
+    <div class="modal-body">
+      <p id="shopDetailText" style="color:var(--muted);line-height:1.7"></p>
+      <div style="background:var(--green-pale);padding:15px;border-radius:13px">
+        <small style="color:var(--muted)">เรทราคารับซื้อโดยประมาณ</small>
+        <strong id="shopDetailPrice" style="display:block;color:var(--green);font-size:25px;margin-top:4px"></strong>
+      </div>
+      <button class="evaluate-button" onclick="closeModal('shopModal');openChat(document.getElementById('shopDetailName').textContent)">ทักแชทร้านนี้</button>
+    </div>
+  </div>
+</div>
+
+<!-- HOW TO -->
+<div class="modal" id="howModal">
+  <div class="modal-panel">
+    <div class="modal-head"><h3>วิธีขายของเล่นบน ReToy</h3><button class="close-btn" onclick="closeModal('howModal')">×</button></div>
+    <div class="modal-body">
+      <ol style="line-height:1.9;padding-left:22px">
+        <li>เลือกกรอกข้อมูลสินค้าเอง หรืออัปโหลดรูปเพื่อให้ AI ช่วยตรวจ</li>
+        <li>ระบบประเมินเกรดและคำนวณช่วงราคา</li>
+        <li>เปรียบเทียบร้านที่รับซื้อและเลือกร้านที่เหมาะสม</li>
+        <li>แชทกับร้านเพื่อส่งรายละเอียดและยืนยันราคาจริง</li>
+      </ol>
+    </div>
+  </div>
+</div>
+
+<!-- CHAT -->
+<div class="modal" id="chatModal">
+  <div class="modal-panel chat-panel">
+    <div class="modal-head">
+      <div><h3 id="chatShopName">ร้านรับซื้อ</h3><small style="color:var(--muted)">ออนไลน์ • ตอบกลับโดยเฉลี่ย 5 นาที</small></div>
+      <button class="close-btn" onclick="closeModal('chatModal')">×</button>
+    </div>
+    <div class="chat-messages" id="chatMessages">
+      <div class="bubble them">สวัสดีค่ะ ส่งรายละเอียดหรือรูปสินค้าให้ร้านตรวจสอบเพิ่มเติมได้เลยนะคะ</div>
+    </div>
+    <div class="chat-compose">
+      <input id="chatInput" placeholder="พิมพ์ข้อความถึงร้าน">
+      <button onclick="sendChat()">ส่ง</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+let currentMode='manual';
+let uploadedImage=false;
+
+const basePrice={squishy:120,wood:190,doll:145,plastic:100,figure:240};
+const sizeMultiplier={small:.78,medium:1,large:1.32};
+const ageMultiplier={new:1,mid:.88,old:.72};
+const shops=[
+  {name:'WoodToy Studio',icon:'🚂',rate:1.24,types:['wood','figure']},
+  {name:'Squishy House',icon:'🐻',rate:1.18,types:['squishy','doll']},
+  {name:'Circular Play Hub',icon:'🤖',rate:1.06,types:['plastic','doll','figure']},
+  {name:'RePlay Factory',icon:'♻️',rate:.91,types:['squishy','plastic','wood','doll','figure']}
+];
+
+function setMode(mode){
+  currentMode=mode;
+  document.getElementById('manualTab').classList.toggle('active',mode==='manual');
+  document.getElementById('imageTab').classList.toggle('active',mode==='image');
+  document.getElementById('imageMode').classList.toggle('hidden',mode!=='image');
+  document.getElementById('modeHelper').textContent=
+    mode==='manual'
+      ? 'โหมดนี้ใช้ข้อมูลที่กรอกเพื่อประเมินเกรดเบื้องต้น โดยไม่จำเป็นต้องมีรูปภาพ'
+      : 'โหมดนี้ใช้รูปภาพร่วมกับข้อมูลพื้นฐาน เพื่อจำลอง AI ตรวจประเภทและตำหนิของสินค้า';
+}
+
+const imageInput=document.getElementById('imageInput');
+const uploadZone=document.getElementById('uploadZone');
+
+imageInput.addEventListener('change',()=>handleImage(imageInput.files[0]));
+['dragenter','dragover'].forEach(eventName=>{
+  uploadZone.addEventListener(eventName,e=>{e.preventDefault();uploadZone.classList.add('drag')});
+});
+['dragleave','drop'].forEach(eventName=>{
+  uploadZone.addEventListener(eventName,e=>{e.preventDefault();uploadZone.classList.remove('drag')});
+});
+uploadZone.addEventListener('drop',e=>handleImage(e.dataTransfer.files[0]));
+
+function handleImage(file){
+  if(!file || !file.type.startsWith('image/')){
+    showToast('กรุณาเลือกไฟล์รูปภาพ');
+    return;
+  }
+  if(file.size>8*1024*1024){
+    showToast('รูปมีขนาดใหญ่เกิน 8 MB');
+    return;
+  }
+  const reader=new FileReader();
+  reader.onload=e=>{
+    document.getElementById('imagePreview').src=e.target.result;
+    document.getElementById('previewWrap').style.display='block';
+    uploadZone.style.display='none';
+    uploadedImage=true;
+  };
+  reader.readAsDataURL(file);
+}
+function removeImage(){
+  imageInput.value='';
+  document.getElementById('imagePreview').src='';
+  document.getElementById('previewWrap').style.display='none';
+  uploadZone.style.display='block';
+  uploadedImage=false;
+}
+
+function evaluateItem(){
+  if(currentMode==='image' && !uploadedImage){
+    showToast('กรุณาอัปโหลดรูปก่อนใช้โหมด AI');
+    return;
+  }
+
+  openModal('resultModal');
+  document.getElementById('resultLoading').classList.remove('hidden');
+  document.getElementById('resultContent').classList.add('hidden');
+  document.getElementById('resultMethod').textContent=currentMode==='image'
+    ? 'จำลอง AI ประเมินจากภาพและข้อมูลสินค้า'
+    : 'ประเมินจากข้อมูลที่ผู้ขายกรอก';
+
+  setTimeout(renderEvaluation,currentMode==='image'?1500:850);
+}
+
+function renderEvaluation(){
+  const type=document.getElementById('itemType').value;
+  const age=document.getElementById('itemAge').value;
+  const size=document.getElementById('itemSize').value;
+  const deform=document.getElementById('deform').value;
+  const surface=document.getElementById('surface').value;
+  const parts=document.getElementById('parts').value;
+  const smell=document.getElementById('smell').value;
+
+  let score=100;
+  const tags=[];
+
+  const penalties={
+    deform:{none:0,light:9,medium:20,heavy:38},
+    surface:{good:0,light:8,medium:19,poor:34},
+    parts:{complete:0,minor:13,major:32},
+    smell:{none:0,light:8,strong:22}
+  };
+
+  score-=penalties.deform[deform];
+  score-=penalties.surface[surface];
+  score-=penalties.parts[parts];
+  score-=penalties.smell[smell];
+
+  if(age==='mid') score-=4;
+  if(age==='old') score-=10;
+
+  if(currentMode==='image'){
+    score+=3;
+    tags.push('AI ตรวจจากรูปภาพ');
+  }else{
+    tags.push('ประเมินจากข้อมูลผู้ขาย');
+  }
+
+  score=Math.max(25,Math.min(98,score));
+
+  let grade,title,multiplier;
+  if(score>=90){grade='A';title='สภาพดีมาก พร้อมขายต่อ';multiplier=1}
+  else if(score>=78){grade='B+';title='สภาพดี มีตำหนิเล็กน้อย';multiplier=.82}
+  else if(score>=62){grade='C+';title='สภาพปานกลาง ควรลดราคา';multiplier=.62}
+  else{grade='D';title='ชำรุด เหมาะกับการคัดแยกวัสดุ';multiplier=.38}
+
+  if(deform==='none') tags.push('รูปทรงสมบูรณ์');
+  else if(deform==='light') tags.push('ยุบเล็กน้อย');
+  else tags.push('มีการเสียรูป');
+
+  if(surface==='good') tags.push('สีและพื้นผิวดี');
+  else tags.push('สีซีดหรือมีรอย');
+
+  if(parts==='complete') tags.push('ชิ้นส่วนครบ');
+  else tags.push('ชิ้นส่วนไม่ครบ');
+
+  const raw=basePrice[type]*sizeMultiplier[size]*ageMultiplier[age]*multiplier;
+  const matching=shops
+    .filter(shop=>shop.types.includes(type))
+    .map(shop=>({...shop,price:Math.max(10,Math.round(raw*shop.rate))}))
+    .sort((a,b)=>b.price-a.price);
+
+  if(matching.length===0){
+    matching.push(...shops.map(shop=>({...shop,price:Math.max(10,Math.round(raw*shop.rate*.8))})).sort((a,b)=>b.price-a.price));
+  }
+
+  document.getElementById('resultGrade').textContent=grade;
+  document.getElementById('resultTitle').textContent=title;
+  document.getElementById('resultDescription').textContent=`คะแนนคุณภาพ ${score}/100 ราคาจริงต้องให้ร้านตรวจสอบอีกครั้ง`;
+  document.getElementById('resultMax').textContent='฿'+matching[0].price;
+  document.getElementById('resultTags').innerHTML=tags.map(tag=>`<span>${tag}</span>`).join('');
+
+  document.getElementById('offerList').innerHTML=matching.slice(0,4).map((shop,index)=>`
+    <div class="offer">
+      <div class="offer-icon">${shop.icon}</div>
+      <div><h4>${index+1}. ${shop.name}</h4><p>${index===0?'ข้อเสนอสูงสุดที่ระบบคาดการณ์':'รับซื้อสินค้าประเภทนี้'}</p></div>
+      <div class="offer-price"><strong>฿${shop.price}</strong><button onclick="closeModal('resultModal');openChat('${shop.name}')">ทักร้าน</button></div>
+    </div>`).join('');
+
+  document.getElementById('resultLoading').classList.add('hidden');
+  document.getElementById('resultContent').classList.remove('hidden');
+}
+
+function filterShops(){
+  const query=document.getElementById('shopSearch').value.toLowerCase().trim();
+  const category=document.getElementById('categoryFilter').value;
+  const sort=document.getElementById('sortFilter').value;
+  const grid=document.getElementById('shopGrid');
+  const cards=[...grid.querySelectorAll('.shop-card')];
+
+  cards.forEach(card=>{
+    const matchQuery=!query || (card.dataset.name+' '+card.innerText).toLowerCase().includes(query);
+    const matchCategory=category==='all' || card.dataset.cat.includes(category);
+    card.style.display=matchQuery&&matchCategory?'flex':'none';
+  });
+
+  const visible=cards.filter(card=>card.style.display!=='none');
+  visible.sort((a,b)=>{
+    if(sort==='high') return Number(b.dataset.max)-Number(a.dataset.max);
+    if(sort==='rating') return Number(b.dataset.rating)-Number(a.dataset.rating);
+    return 0;
+  });
+  visible.forEach(card=>grid.appendChild(card));
+}
+function resetFilters(){
+  document.getElementById('shopSearch').value='';
+  document.getElementById('categoryFilter').value='all';
+  document.getElementById('sortFilter').value='recommended';
+  filterShops();
+}
+function quickCategory(cat){
+  document.getElementById('categoryFilter').value=cat;
+  filterShops();
+  document.getElementById('shops').scrollIntoView();
+}
+function runGlobalSearch(){
+  document.getElementById('shopSearch').value=document.getElementById('globalSearch').value;
+  filterShops();
+  document.getElementById('shops').scrollIntoView();
+}
+document.getElementById('globalSearch').addEventListener('keydown',e=>{if(e.key==='Enter')runGlobalSearch()});
+document.getElementById('shopSearch').addEventListener('keydown',e=>{if(e.key==='Enter')filterShops()});
+
+function showShopDetail(name,text,price){
+  document.getElementById('shopDetailName').textContent=name;
+  document.getElementById('shopDetailText').textContent=text;
+  document.getElementById('shopDetailPrice').textContent=price;
+  openModal('shopModal');
+}
+
+function openChat(name){
+  document.getElementById('chatShopName').textContent=name;
+  openModal('chatModal');
+}
+function sendChat(){
+  const input=document.getElementById('chatInput');
+  const text=input.value.trim();
+  if(!text)return;
+  const messages=document.getElementById('chatMessages');
+  messages.insertAdjacentHTML('beforeend',`<div class="bubble me">${escapeHtml(text)}</div>`);
+  input.value='';
+  messages.scrollTop=messages.scrollHeight;
+  setTimeout(()=>{
+    messages.insertAdjacentHTML('beforeend','<div class="bubble them">ได้รับข้อมูลแล้วค่ะ ร้านจะตรวจสอบและยืนยันราคาให้อีกครั้งนะคะ</div>');
+    messages.scrollTop=messages.scrollHeight;
+  },600);
+}
+document.getElementById('chatInput').addEventListener('keydown',e=>{if(e.key==='Enter')sendChat()});
+
+function escapeHtml(text){
+  return text.replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[char]));
+}
+function openModal(id){document.getElementById(id).classList.add('show')}
+function closeModal(id){document.getElementById(id).classList.remove('show')}
+document.querySelectorAll('.modal').forEach(modal=>{
+  modal.addEventListener('click',e=>{if(e.target===modal)modal.classList.remove('show')});
+});
+
+function showToast(text){
+  const toast=document.getElementById('toast');
+  toast.textContent=text;
+  toast.classList.add('show');
+  clearTimeout(window.toastTimer);
+  window.toastTimer=setTimeout(()=>toast.classList.remove('show'),2200);
+}
+function focusEstimator(){
+  document.getElementById('estimator').scrollIntoView({behavior:'smooth'});
+  setTimeout(()=>document.getElementById('itemType').focus(),400);
+}
+function toggleMobileMenu(){document.getElementById('navbar').classList.toggle('open')}
+function scrollTopPage(btn){window.scrollTo({top:0,behavior:'smooth'});setActiveNav(btn)}
+function goTo(id,btn){document.getElementById(id).scrollIntoView({behavior:'smooth'});setActiveNav(btn)}
+function openHowTo(btn){openModal('howModal');setActiveNav(btn)}
+function setActiveNav(btn){
+  document.querySelectorAll('.nav-links button').forEach(item=>item.classList.remove('active'));
+  btn.classList.add('active');
+}
+</script>
+</body>
+</html>
