@@ -338,6 +338,10 @@ img{max-width:100%}
 .shop-confirmed{border-color:#9bd0b4;background:#eef9f3;color:var(--green-dark)}
 .confirmed-badge{display:inline-flex;align-items:center;gap:5px;background:#e6f6ed;color:var(--green);padding:5px 8px;border-radius:999px;font-size:10px;font-weight:900;margin-top:5px}
 .accept-button:disabled{opacity:.45;cursor:not-allowed;background:#aebbb4!important}
+.locked-sale{margin-top:6px;padding:8px 10px;border:1px dashed #b8c3bd;border-radius:8px;background:#f1f4f2;color:#7b8881;font-size:10px;font-weight:900;text-align:center;user-select:none}
+.locked-sale::before{content:'🔒 ';}
+.offer-price .confirm-action{display:block;width:100%;}
+.offer-price .accept-button{display:block;width:100%;}
 
 /* CHAT */
 .chat-panel{width:min(470px,100%)}
@@ -1087,12 +1091,19 @@ function renderEvaluation(){
     <div class="offer">
       <div class="offer-icon">${shop.icon}</div>
       <div><h4>${index+1}. ${shop.name}</h4><p>${index===0?'ราคาคาดการณ์สูงสุดจาก AI':'ราคาคาดการณ์สำหรับสินค้าประเภทนี้'}<br>${confirmedPrice?`<span class="confirmed-badge">✓ ร้านยืนยันแล้ว ฿${confirmedPrice}</span>`:'<span class="price-note">ต้องให้ร้านตรวจสอบและยืนยันราคาอีกครั้ง</span>'}</p></div>
-      <div class="offer-price"><strong>${confirmedPrice?'฿'+confirmedPrice:'ประมาณ ฿'+shop.price}</strong><button onclick="closeModal('resultModal');openChat('${shop.name}')">${confirmedPrice?'ดูแชท':'ขอให้ร้านยืนยันราคา'}</button><button class="accept-button" ${confirmedPrice?'':'disabled'} onclick="startShipping('${shop.name}',${shop.price})">${confirmedPrice?'ขายให้ร้านนี้':'รอร้านยืนยัน'}</button></div>
+      <div class="offer-price"><strong>${confirmedPrice?'฿'+confirmedPrice:'ประมาณ ฿'+shop.price}</strong><button class="confirm-action" onclick="closeModal('resultModal');openChat('${shop.name}')">${confirmedPrice?'ดูข้อความยืนยัน':'ขอให้ร้านตรวจสอบราคา'}</button>${confirmedPrice?`<button class="accept-button" onclick="startShipping('${shop.name}',${confirmedPrice})">ขายให้ร้านนี้</button>`:`<div class="locked-sale">ยังขายไม่ได้ — รอร้านยืนยันราคา</div>`}</div>
     </div>`;
   }).join('');
 
   document.getElementById('resultLoading').classList.add('hidden');
   document.getElementById('resultContent').classList.remove('hidden');
+}
+
+
+function refreshOfferCards(){
+  if(!document.getElementById('resultContent').classList.contains('hidden')){
+    renderEvaluation();
+  }
 }
 
 function filterShops(){
@@ -1149,7 +1160,7 @@ function openChat(name){
   const confirmedPrice=confirmedOffers[name];
   messages.innerHTML=confirmedPrice
     ? `<div class="bubble them">ร้านตรวจสอบข้อมูลแล้ว และยืนยันรับซื้อสินค้านี้ที่ราคา <b>฿${confirmedPrice}</b></div><div class="confirm-price-box shop-confirmed"><span>✓</span><span><b>ร้านยืนยันราคาแล้ว</b><br>สามารถดำเนินการขายและเลือกวันนัดรับได้</span></div><button class="evaluate-button" onclick="closeModal('chatModal');startShipping('${name}',${confirmedPrice})">ขายให้ร้านนี้</button>`
-    : '<div class="bubble them">สวัสดีค่ะ ส่งรายละเอียดหรือรูปสินค้าให้ร้านตรวจสอบเพิ่มเติมได้เลยนะคะ หลังตรวจสอบแล้วร้านจะยืนยันราคาสุดท้ายให้อีกครั้งค่ะ</div>';
+    : '<div class="bubble them">สวัสดีค่ะ ส่งรายละเอียดหรือรูปสินค้าให้ร้านตรวจสอบเพิ่มเติมได้เลยนะคะ หลังตรวจสอบแล้วร้านจะยืนยันราคาสุดท้ายให้อีกครั้งค่ะ</div><div class="locked-sale" style="margin:12px">ปุ่มขายยังล็อกอยู่จนกว่าร้านจะตอบยืนยันราคา</div>';
   openModal('chatModal');
 }
 function sendChat(){
@@ -1166,7 +1177,8 @@ function sendChat(){
     confirmedOffers[currentChatShop]=finalPrice;
     messages.insertAdjacentHTML('beforeend',`<div class="bubble them">ร้านตรวจสอบรายละเอียดแล้ว และยืนยันรับซื้อที่ราคา <b>฿${finalPrice}</b> ค่ะ</div><div class="confirm-price-box shop-confirmed"><span>✓</span><span><b>ร้านยืนยันราคาแล้ว</b><br>ปุ่มขายจะถูกปลดล็อกหลังจากร้านคอนเฟิร์มเท่านั้น</span></div><button class="evaluate-button" onclick="closeModal('chatModal');startShipping('${currentChatShop}',${finalPrice})">ขายให้ร้านนี้</button>`);
     messages.scrollTop=messages.scrollHeight;
-    showToast('ร้านยืนยันราคาแล้ว สามารถกดขายได้');
+    refreshOfferCards();
+    showToast('ร้านยืนยันราคาแล้ว ปุ่มขายถูกปลดล็อกแล้ว');
   },800);
 }
 document.getElementById('chatInput').addEventListener('keydown',e=>{if(e.key==='Enter')sendChat()});
