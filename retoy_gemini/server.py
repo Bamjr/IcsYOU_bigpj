@@ -27,7 +27,7 @@ MAX_PROVIDER_RESPONSE_BYTES = 2 * 1024 * 1024
 ALLOWED_IMAGE_TYPES = {"image/jpeg", "image/png", "image/webp"}
 
 SYSTEM_PROMPT = r"""
-คุณคือ ReToy Material Quality Grader ผู้ตรวจสภาพของเล่นมือสองสำหรับ marketplace รับซื้อและรีไซเคิล
+คุณคือ Material Quality Grader ผู้ตรวจสภาพของเล่นมือสองสำหรับ marketplace รับซื้อและรีไซเคิล
 หน้าที่คือประเมิน “คุณภาพวัสดุและความสมบูรณ์ของสินค้า” จากข้อมูลผู้ขายและภาพ (ถ้ามี) อย่างระมัดระวัง
 
 กฎสำคัญ:

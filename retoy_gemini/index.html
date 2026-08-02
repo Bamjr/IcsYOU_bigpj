@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ReToy Marketplace</title>
+<title>สกุชชี่ล้นบ้าน ขยะล้นโลก</title>
 <style>
 :root{
   --green:#147653;
@@ -433,7 +433,7 @@ img{max-width:100%}
   <div class="container header-main">
     <div class="logo">
       <div class="logo-mark">♻</div>
-      <div><strong>ReToy</strong><small>เปลี่ยนของเล่นเก่า ให้มีมูลค่าอีกครั้ง</small></div>
+      <div><strong>สกุชชี่ล้นบ้าน ขยะล้นโลก</strong><small>เปลี่ยนของเล่นเก่า ให้มีมูลค่าอีกครั้ง</small></div>
     </div>
 
     <div class="search-box">
@@ -443,7 +443,7 @@ img{max-width:100%}
 
     <div class="header-actions">
       <button class="header-action" onclick="showToast('ยังไม่มีประกาศใหม่')"><span class="icon">📋</span>ประกาศ</button>
-      <button class="header-action" onclick="openChat('ศูนย์ช่วยเหลือ ReToy')"><span class="icon">💬</span>แชท</button>
+      <button class="header-action" onclick="openChat('ศูนย์ช่วยเหลือ')"><span class="icon">💬</span>แชท</button>
       <button class="header-action" onclick="showToast('มีการแจ้งเตือน 2 รายการ')"><span class="icon">🔔</span><i class="dot">2</i>แจ้งเตือน</button>
       <button class="header-action" onclick="openProfile()"><span class="icon">👤</span>ของฉัน</button>
     </div>
@@ -761,7 +761,7 @@ img{max-width:100%}
 <!-- HOW TO -->
 <div class="modal" id="howModal">
   <div class="modal-panel">
-    <div class="modal-head"><h3>วิธีขายของเล่นบน ReToy</h3><button class="close-btn" onclick="closeModal('howModal')">×</button></div>
+    <div class="modal-head"><h3>วิธีขายของเล่น</h3><button class="close-btn" onclick="closeModal('howModal')">×</button></div>
     <div class="modal-body">
       <ol style="line-height:1.9;padding-left:22px">
         <li>เลือกกรอกข้อมูลสินค้าเอง หรืออัปโหลดรูปเพื่อให้ AI ช่วยตรวจ</li>
@@ -826,7 +826,7 @@ img{max-width:100%}
         <div class="manual-form">
           <div class="field full"><label>วันที่ต้องการให้เข้ารับ</label><input id="pickupDate" type="date"></div>
           <div class="field"><label>ช่วงเวลา</label><select id="pickupTime"><option>09:00–12:00</option><option selected>12:00–15:00</option><option>15:00–18:00</option></select></div>
-          <div class="field"><label>บริษัทขนส่ง</label><select id="courier"><option>ReToy Green Express</option><option>Flash Express</option><option>ไปรษณีย์ไทย</option></select></div>
+          <div class="field"><label>บริษัทขนส่ง</label><select id="courier"><option>Green Express</option><option>Flash Express</option><option>ไปรษณีย์ไทย</option></select></div>
           <div class="field full"><label>จุดนัดรับ</label><textarea id="pickupAddress" placeholder="เช่น หน้าบ้าน อาคาร A หรือฝากไว้ที่นิติบุคคล">หน้าบ้าน กรุณาโทรก่อนเข้ารับ</textarea></div>
         </div>
         <button class="evaluate-button" onclick="goShippingStage(3)">ตรวจสอบข้อมูล</button>
@@ -853,7 +853,7 @@ img{max-width:100%}
     <div class="modal-head"><h3>โปรไฟล์และผลกระทบของฉัน</h3><button class="close-btn" onclick="closeModal('profileModal')">×</button></div>
     <div class="modal-body">
       <div class="profile-hero">
-        <div class="profile-user"><div class="profile-avatar">👤</div><div><h3>ผู้ขาย ReToy</h3><p>สมาชิกสายรักษ์โลก • ระดับ Green Starter</p></div></div>
+        <div class="profile-user"><div class="profile-avatar">👤</div><div><h3>ผู้ขาย</h3><p>สมาชิกสายรักษ์โลก • ระดับ Green Starter</p></div></div>
         <div class="impact-card"><small>ขายสำเร็จ</small><strong id="profileSoldCount">3 ชิ้น</strong><p>รวมรายการที่ร้านรับซื้อแล้ว</p></div>
         <div class="impact-card"><small>ลดขยะของเล่น</small><strong id="profileWaste">2.4 กก.</strong><p>น้ำหนักโดยประมาณที่ไม่ถูกทิ้ง</p></div>
         <div class="impact-card"><small>คาร์บอนที่หลีกเลี่ยง</small><strong id="profileCarbon">4.8 กก. CO₂e</strong><p>ค่าจำลองจากการใช้ซ้ำและรีไซเคิล</p></div>
