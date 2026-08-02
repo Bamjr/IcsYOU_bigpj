@@ -322,6 +322,23 @@ img{max-width:100%}
 .spinner{width:43px;height:43px;border-radius:50%;border:4px solid var(--green-soft);border-top-color:var(--green);animation:spin .8s linear infinite;margin:auto}
 @keyframes spin{to{transform:rotate(360deg)}}
 
+/* PRICE DISCLAIMER */
+.price-disclaimer{
+  margin:13px 0 4px;padding:12px 13px;border:1px solid #efd69b;
+  border-radius:12px;background:#fff8e9;color:#6d5520;
+  font-size:11px;line-height:1.65;
+}
+.price-disclaimer strong{display:block;color:#4f3b0f;font-size:12px;margin-bottom:2px}
+.price-note{display:block;color:#9a6c13;font-size:10px;font-weight:800;margin-top:3px}
+.confirm-price-box{
+  margin:13px 0;padding:12px;border:1px solid var(--line);border-radius:12px;background:#f8faf9;
+  display:flex;gap:9px;align-items:flex-start;font-size:11px;line-height:1.55;
+}
+.confirm-price-box input{margin-top:3px;accent-color:var(--green)}
+.shop-confirmed{border-color:#9bd0b4;background:#eef9f3;color:var(--green-dark)}
+.confirmed-badge{display:inline-flex;align-items:center;gap:5px;background:#e6f6ed;color:var(--green);padding:5px 8px;border-radius:999px;font-size:10px;font-weight:900;margin-top:5px}
+.accept-button:disabled{opacity:.45;cursor:not-allowed;background:#aebbb4!important}
+
 /* CHAT */
 .chat-panel{width:min(470px,100%)}
 .chat-messages{height:290px;background:#f5f8f6;padding:15px;overflow:auto}
@@ -383,6 +400,27 @@ img{max-width:100%}
   .result-price{grid-column:1/-1;text-align:left}
   .offer{grid-template-columns:42px 1fr}.offer-price{grid-column:1/-1;text-align:left;display:flex;justify-content:space-between;align-items:center}
 }
+
+/* SHIPPING + PROFILE */
+.ship-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:16px}
+.ship-step{padding:10px;border:1px solid var(--line);border-radius:11px;text-align:center;font-size:11px;font-weight:900;color:var(--muted);background:#fff}
+.ship-step.active{background:var(--green-soft);border-color:#8bc4aa;color:var(--green)}
+.package-options{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.package-option{border:1px solid var(--line);background:#fff;border-radius:13px;padding:13px;text-align:left;min-width:0}
+.package-option.active{border-color:var(--green);background:var(--green-pale);box-shadow:0 0 0 2px rgba(20,118,83,.08)}
+.package-option b,.package-option small{display:block}.package-option small{color:var(--muted);font-size:10px;margin-top:4px;line-height:1.45}
+.shipping-summary{background:var(--green-pale);border:1px solid #d8eee2;border-radius:14px;padding:14px;margin:14px 0;display:grid;gap:8px}
+.shipping-row{display:flex;justify-content:space-between;gap:12px;font-size:12px}.shipping-row span{color:var(--muted)}
+.profile-panel{width:min(920px,100%)}
+.profile-hero{display:grid;grid-template-columns:1fr repeat(3,minmax(120px,1fr));gap:12px;align-items:stretch;margin-bottom:18px}
+.profile-user{background:linear-gradient(145deg,#0f6d4d,#2f9b70);color:#fff;border-radius:16px;padding:18px;display:flex;align-items:center;gap:13px}
+.profile-avatar{width:58px;height:58px;border-radius:50%;background:rgba(255,255,255,.18);display:grid;place-items:center;font-size:30px}
+.profile-user h3,.profile-user p{margin:0}.profile-user p{font-size:11px;opacity:.85;margin-top:4px}
+.impact-card{border:1px solid var(--line);border-radius:16px;padding:15px;background:#fff}.impact-card small{color:var(--muted);font-size:10px}.impact-card strong{display:block;color:var(--green);font-size:24px;margin-top:5px}.impact-card p{margin:5px 0 0;color:var(--muted);font-size:10px}
+.history-list{display:grid;gap:10px}.history-item{border:1px solid var(--line);border-radius:14px;padding:13px;display:grid;grid-template-columns:46px 1fr auto;gap:12px;align-items:center}.history-icon{width:46px;height:46px;border-radius:12px;background:var(--green-soft);display:grid;place-items:center;font-size:24px}.history-item h4{margin:0;font-size:13px}.history-item p{margin:4px 0 0;font-size:10px;color:var(--muted)}.history-status{text-align:right}.history-status b{display:block;color:var(--green);font-size:13px}.history-status small{font-size:9px;color:var(--muted)}
+.accept-button{border:0;background:var(--green);color:#fff;border-radius:8px;padding:7px 9px;font-size:10px;font-weight:900;margin-top:5px}
+@media(max-width:760px){.profile-hero{grid-template-columns:1fr 1fr}.profile-user{grid-column:1/-1}.package-options{grid-template-columns:1fr}.ship-steps{grid-template-columns:1fr}.history-item{grid-template-columns:42px 1fr}.history-status{grid-column:1/-1;text-align:left;display:flex;justify-content:space-between;align-items:center}}
+
 </style>
 </head>
 <body>
@@ -403,7 +441,7 @@ img{max-width:100%}
       <button class="header-action" onclick="showToast('ยังไม่มีประกาศใหม่')"><span class="icon">📋</span>ประกาศ</button>
       <button class="header-action" onclick="openChat('ศูนย์ช่วยเหลือ ReToy')"><span class="icon">💬</span>แชท</button>
       <button class="header-action" onclick="showToast('มีการแจ้งเตือน 2 รายการ')"><span class="icon">🔔</span><i class="dot">2</i>แจ้งเตือน</button>
-      <button class="header-action" onclick="showToast('เมนูบัญชียังเป็นข้อมูลตัวอย่าง')"><span class="icon">👤</span>ของฉัน</button>
+      <button class="header-action" onclick="openProfile()"><span class="icon">👤</span>ของฉัน</button>
     </div>
 
     <button class="mobile-menu-btn" onclick="toggleMobileMenu()">☰</button>
@@ -655,6 +693,8 @@ img{max-width:100%}
           <li>ระบบเรียงร้านจากราคาสูงสุด</li>
           <li>แชทและต่อรองกับร้านโดยตรง</li>
           <li>รู้เหตุผลที่สินค้าถูกลดราคา</li>
+          <li>มีบริการนัดรับถึงบ้านหลังเลือกร้าน</li>
+          <li>ดูสถิติขยะที่ช่วยลดได้ในโปรไฟล์</li>
         </ul>
       </section>
 
@@ -686,8 +726,12 @@ img{max-width:100%}
           <div class="result-price"><small>ราคาสูงสุดที่คาดการณ์</small><strong id="resultMax">฿120</strong></div>
         </div>
 
+        <div class="price-disclaimer">
+          <strong>ราคานี้เป็นเพียงราคาคาดการณ์จาก AI</strong>
+          ราคาซื้อขายสุดท้ายอาจเพิ่มขึ้นหรือลดลงหลังร้านตรวจสอบรูปภาพ รายละเอียด และสภาพสินค้าจริง ผู้ขายควรทักร้านเพื่อยืนยันราคาก่อนนัดรับสินค้า
+        </div>
         <div class="result-tags" id="resultTags"></div>
-        <h3 style="font-size:15px;margin:18px 0 10px">ร้านที่ให้ราคาดีที่สุด</h3>
+        <h3 style="font-size:15px;margin:18px 0 10px">ร้านที่ AI คัดเลือกให้</h3>
         <div class="offer-list" id="offerList"></div>
       </div>
     </div>
@@ -703,6 +747,7 @@ img{max-width:100%}
       <div style="background:var(--green-pale);padding:15px;border-radius:13px">
         <small style="color:var(--muted)">เรทราคารับซื้อโดยประมาณ</small>
         <strong id="shopDetailPrice" style="display:block;color:var(--green);font-size:25px;margin-top:4px"></strong>
+        <span class="price-note">ราคาสุดท้ายขึ้นอยู่กับการตรวจสอบสภาพสินค้าจริงของร้าน</span>
       </div>
       <button class="evaluate-button" onclick="closeModal('shopModal');openChat(document.getElementById('shopDetailName').textContent)">ทักแชทร้านนี้</button>
     </div>
@@ -719,6 +764,8 @@ img{max-width:100%}
         <li>ระบบประเมินเกรดและคำนวณช่วงราคา</li>
         <li>เปรียบเทียบร้านที่รับซื้อและเลือกร้านที่เหมาะสม</li>
         <li>แชทกับร้านเพื่อส่งรายละเอียดและยืนยันราคาจริง</li>
+        <li>เลือกร้าน แพ็กสินค้า และเลือกวันให้ขนส่งเข้ารับ</li>
+        <li>ติดตามสถานะจนสินค้าถึงร้านหรือโรงงานรีไซเคิล</li>
       </ol>
     </div>
   </div>
@@ -731,8 +778,12 @@ img{max-width:100%}
       <div><h3 id="chatShopName">ร้านรับซื้อ</h3><small style="color:var(--muted)">ออนไลน์ • ตอบกลับโดยเฉลี่ย 5 นาที</small></div>
       <button class="close-btn" onclick="closeModal('chatModal')">×</button>
     </div>
+    <div class="price-disclaimer" style="margin:12px 12px 0">
+      <strong>กรุณายืนยันราคากับร้านก่อนขาย</strong>
+      ราคาในผลประเมินเป็นราคาคาดการณ์ ราคาสุดท้ายจะยืนยันโดยร้านหลังตรวจสอบสินค้า
+    </div>
     <div class="chat-messages" id="chatMessages">
-      <div class="bubble them">สวัสดีค่ะ ส่งรายละเอียดหรือรูปสินค้าให้ร้านตรวจสอบเพิ่มเติมได้เลยนะคะ</div>
+      <div class="bubble them">สวัสดีค่ะ ส่งรายละเอียดหรือรูปสินค้าให้ร้านตรวจสอบเพิ่มเติมได้เลยนะคะ หลังตรวจสอบแล้วร้านจะยืนยันราคาสุดท้ายให้อีกครั้งค่ะ</div>
     </div>
     <div class="chat-compose">
       <input id="chatInput" placeholder="พิมพ์ข้อความถึงร้าน">
@@ -741,10 +792,148 @@ img{max-width:100%}
   </div>
 </div>
 
+
+<!-- SHIPPING FLOW -->
+<div class="modal" id="shippingModal">
+  <div class="modal-panel">
+    <div class="modal-head">
+      <div><h3>จัดส่งของเล่นให้ร้าน</h3><small id="shippingShopLabel" style="color:var(--muted)">ร้านที่เลือก</small></div>
+      <button class="close-btn" onclick="closeModal('shippingModal')">×</button>
+    </div>
+    <div class="modal-body">
+      <div class="ship-steps">
+        <div class="ship-step active" id="shipStep1">1. เลือกการแพ็ก</div>
+        <div class="ship-step" id="shipStep2">2. นัดวันรับ</div>
+        <div class="ship-step" id="shipStep3">3. ยืนยันขนส่ง</div>
+      </div>
+
+      <div id="shippingStage1">
+        <h3 style="font-size:15px;margin-top:0">เลือกวิธีแพ็กสินค้า</h3>
+        <div class="package-options">
+          <button class="package-option active" data-package="กล่องของตัวเอง" onclick="selectPackage(this)"><b>📦 กล่องของตัวเอง</b><small>ใช้กล่องเดิมที่มี ประหยัดและลดบรรจุภัณฑ์เพิ่ม</small></button>
+          <button class="package-option" data-package="ซองกันกระแทก" onclick="selectPackage(this)"><b>🛍️ ซองกันกระแทก</b><small>เหมาะกับสกุชชี่หรือตุ๊กตาขนาดเล็ก</small></button>
+          <button class="package-option" data-package="รับกล่องจากขนส่ง" onclick="selectPackage(this)"><b>🚚 รับกล่องจากขนส่ง</b><small>พนักงานนำกล่องมาตอนเข้ารับ มีค่าบริการจำลอง ฿20</small></button>
+        </div>
+        <div class="field full" style="margin-top:13px"><label>น้ำหนักโดยประมาณ</label><select id="shippingWeight"><option value="0.5">ไม่เกิน 0.5 กก.</option><option value="1" selected>0.5–1 กก.</option><option value="3">1–3 กก.</option><option value="5">3–5 กก.</option></select></div>
+        <button class="evaluate-button" onclick="goShippingStage(2)">ถัดไป: เลือกวันนัดรับ</button>
+      </div>
+
+      <div id="shippingStage2" class="hidden">
+        <div class="manual-form">
+          <div class="field full"><label>วันที่ต้องการให้เข้ารับ</label><input id="pickupDate" type="date"></div>
+          <div class="field"><label>ช่วงเวลา</label><select id="pickupTime"><option>09:00–12:00</option><option selected>12:00–15:00</option><option>15:00–18:00</option></select></div>
+          <div class="field"><label>บริษัทขนส่ง</label><select id="courier"><option>ReToy Green Express</option><option>Flash Express</option><option>ไปรษณีย์ไทย</option></select></div>
+          <div class="field full"><label>จุดนัดรับ</label><textarea id="pickupAddress" placeholder="เช่น หน้าบ้าน อาคาร A หรือฝากไว้ที่นิติบุคคล">หน้าบ้าน กรุณาโทรก่อนเข้ารับ</textarea></div>
+        </div>
+        <button class="evaluate-button" onclick="goShippingStage(3)">ตรวจสอบข้อมูล</button>
+        <button class="secondary-action" style="width:100%;margin-top:8px;padding:11px" onclick="goShippingStage(1)">ย้อนกลับ</button>
+      </div>
+
+      <div id="shippingStage3" class="hidden">
+        <div class="shipping-summary" id="shippingSummary"></div>
+        <div style="padding:13px;border-radius:13px;background:#fff8e9;font-size:11px;line-height:1.6">กรุณาปิดกล่องให้แน่น เขียนรหัสรับสินค้าไว้หน้ากล่อง และถ่ายรูปเก็บไว้ก่อนส่งมอบให้พนักงาน</div>
+        <div class="confirm-price-box shop-confirmed">
+          <span>✓</span>
+          <span><b>ร้านยืนยันราคาสุดท้ายแล้ว</b><br><span id="shippingConfirmedPriceText">ระบบตรวจสอบสถานะจากร้านก่อนเปิดขั้นตอนจัดส่ง</span></span>
+        </div>
+        <button class="evaluate-button" id="confirmShippingBtn" onclick="confirmShipping()">ยืนยันนัดรับสินค้า</button>
+        <button class="secondary-action" style="width:100%;margin-top:8px;padding:11px" onclick="goShippingStage(2)">แก้ไขวันนัดรับ</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PROFILE -->
+<div class="modal" id="profileModal">
+  <div class="modal-panel profile-panel">
+    <div class="modal-head"><h3>โปรไฟล์และผลกระทบของฉัน</h3><button class="close-btn" onclick="closeModal('profileModal')">×</button></div>
+    <div class="modal-body">
+      <div class="profile-hero">
+        <div class="profile-user"><div class="profile-avatar">👤</div><div><h3>ผู้ขาย ReToy</h3><p>สมาชิกสายรักษ์โลก • ระดับ Green Starter</p></div></div>
+        <div class="impact-card"><small>ขายสำเร็จ</small><strong id="profileSoldCount">3 ชิ้น</strong><p>รวมรายการที่ร้านรับซื้อแล้ว</p></div>
+        <div class="impact-card"><small>ลดขยะของเล่น</small><strong id="profileWaste">2.4 กก.</strong><p>น้ำหนักโดยประมาณที่ไม่ถูกทิ้ง</p></div>
+        <div class="impact-card"><small>คาร์บอนที่หลีกเลี่ยง</small><strong id="profileCarbon">4.8 กก. CO₂e</strong><p>ค่าจำลองจากการใช้ซ้ำและรีไซเคิล</p></div>
+      </div>
+      <div class="section-header" style="margin-bottom:10px"><div><h2 style="font-size:18px">ประวัติการขาย</h2><p>รายการที่ขายและสถานะการจัดส่งล่าสุด</p></div></div>
+      <div class="history-list" id="historyList"></div>
+    </div>
+  </div>
+</div>
+
 <div class="toast" id="toast"></div>
 
 <script>
 let currentMode='manual';
+
+let selectedShippingShop='';
+let currentChatShop='';
+let latestOfferPrices={};
+let confirmedOffers={};
+let selectedShippingPrice=0;
+let selectedPackage='กล่องของตัวเอง';
+let saleHistory=[
+  {icon:'🐰',item:'สกุชชี่ขนมปังนุ่ม',shop:'Squishy House',price:110,status:'ขายสำเร็จ',date:'28 ก.ค. 2026',weight:.6},
+  {icon:'🚂',item:'รถไฟของเล่นไม้',shop:'WoodToy Studio',price:125,status:'ถึงโรงงานแล้ว',date:'18 ก.ค. 2026',weight:1.1},
+  {icon:'🧸',item:'ตุ๊กตาหมีตัวเล็ก',shop:'Circular Play Hub',price:65,status:'ขายสำเร็จ',date:'9 ก.ค. 2026',weight:.7}
+];
+
+function startShipping(shop,price){
+  if(!confirmedOffers[shop]){
+    showToast('ต้องให้ร้านยืนยันราคาก่อนจึงจะขายและนัดรับได้');
+    openChat(shop);
+    return;
+  }
+  selectedShippingShop=shop; selectedShippingPrice=confirmedOffers[shop];
+  document.getElementById('shippingShopLabel').textContent=`ขายให้ ${shop} • ราคาที่ร้านยืนยัน ฿${selectedShippingPrice}`;
+  const d=new Date(); d.setDate(d.getDate()+1);
+  document.getElementById('pickupDate').min=d.toISOString().slice(0,10);
+  document.getElementById('pickupDate').value=d.toISOString().slice(0,10);
+  closeModal('resultModal'); goShippingStage(1); openModal('shippingModal');
+}
+function selectPackage(button){
+  document.querySelectorAll('.package-option').forEach(x=>x.classList.remove('active'));
+  button.classList.add('active'); selectedPackage=button.dataset.package;
+}
+function goShippingStage(stage){
+  if(stage===3 && !document.getElementById('pickupDate').value){showToast('กรุณาเลือกวันนัดรับ');return}
+  [1,2,3].forEach(i=>{
+    document.getElementById('shippingStage'+i).classList.toggle('hidden',i!==stage);
+    document.getElementById('shipStep'+i).classList.toggle('active',i===stage);
+  });
+  if(stage===3){
+    const date=new Date(document.getElementById('pickupDate').value+'T00:00:00').toLocaleDateString('th-TH',{day:'numeric',month:'long',year:'numeric'});
+    const fee=selectedPackage==='รับกล่องจากขนส่ง'?20:0;
+    document.getElementById('shippingConfirmedPriceText').textContent=`${selectedShippingShop} ยืนยันรับซื้อที่ราคา ฿${selectedShippingPrice}`;
+    document.getElementById('shippingSummary').innerHTML=`
+      <div class="shipping-row"><span>ร้านรับซื้อ</span><b>${selectedShippingShop}</b></div>
+      <div class="shipping-row"><span>ราคาสุดท้ายจากร้าน</span><b>฿${selectedShippingPrice}</b></div>
+      <div class="shipping-row"><span>สถานะราคา</span><b>ร้านยืนยันแล้ว ✓</b></div>
+      <div class="shipping-row"><span>การแพ็ก</span><b>${selectedPackage}</b></div>
+      <div class="shipping-row"><span>วันนัดรับ</span><b>${date} ${document.getElementById('pickupTime').value}</b></div>
+      <div class="shipping-row"><span>ขนส่ง</span><b>${document.getElementById('courier').value}</b></div>
+      <div class="shipping-row"><span>ค่าบริการจำลอง</span><b>฿${fee}</b></div>`;
+  }
+}
+function confirmShipping(){
+  if(!confirmedOffers[selectedShippingShop]){
+    showToast('ร้านยังไม่ได้ยืนยันราคา จึงยังนัดรับไม่ได้');
+    closeModal('shippingModal');
+    openChat(selectedShippingShop);
+    return;
+  }
+  const weight=Number(document.getElementById('shippingWeight').value);
+  saleHistory.unshift({icon:'📦',item:'ของเล่นที่ประเมินล่าสุด',shop:selectedShippingShop,price:selectedShippingPrice,status:'รอพนักงานเข้ารับ',date:new Date(document.getElementById('pickupDate').value+'T00:00:00').toLocaleDateString('th-TH',{day:'numeric',month:'short',year:'numeric'}),weight});
+  closeModal('shippingModal'); renderProfile(); showToast('นัดรับสำเร็จ ติดตามสถานะได้ในโปรไฟล์');
+}
+function openProfile(){renderProfile();openModal('profileModal')}
+function renderProfile(){
+  const totalWeight=saleHistory.reduce((sum,x)=>sum+x.weight,0);
+  document.getElementById('profileSoldCount').textContent=saleHistory.length+' ชิ้น';
+  document.getElementById('profileWaste').textContent=totalWeight.toFixed(1)+' กก.';
+  document.getElementById('profileCarbon').textContent=(totalWeight*2).toFixed(1)+' กก. CO₂e';
+  document.getElementById('historyList').innerHTML=saleHistory.map(x=>`<div class="history-item"><div class="history-icon">${x.icon}</div><div><h4>${x.item}</h4><p>${x.shop} • ${x.date} • ${x.weight} กก.</p></div><div class="history-status"><b>฿${x.price}</b><small>${x.status}</small></div></div>`).join('');
+}
+
 let uploadedImage=false;
 
 const basePrice={squishy:120,wood:190,doll:145,plastic:100,figure:240};
@@ -890,12 +1079,17 @@ function renderEvaluation(){
   document.getElementById('resultMax').textContent='฿'+matching[0].price;
   document.getElementById('resultTags').innerHTML=tags.map(tag=>`<span>${tag}</span>`).join('');
 
-  document.getElementById('offerList').innerHTML=matching.slice(0,4).map((shop,index)=>`
+  latestOfferPrices=Object.fromEntries(matching.map(shop=>[shop.name,shop.price]));
+
+  document.getElementById('offerList').innerHTML=matching.slice(0,4).map((shop,index)=>{
+    const confirmedPrice=confirmedOffers[shop.name];
+    return `
     <div class="offer">
       <div class="offer-icon">${shop.icon}</div>
-      <div><h4>${index+1}. ${shop.name}</h4><p>${index===0?'ข้อเสนอสูงสุดที่ระบบคาดการณ์':'รับซื้อสินค้าประเภทนี้'}</p></div>
-      <div class="offer-price"><strong>฿${shop.price}</strong><button onclick="closeModal('resultModal');openChat('${shop.name}')">ทักร้าน</button></div>
-    </div>`).join('');
+      <div><h4>${index+1}. ${shop.name}</h4><p>${index===0?'ราคาคาดการณ์สูงสุดจาก AI':'ราคาคาดการณ์สำหรับสินค้าประเภทนี้'}<br>${confirmedPrice?`<span class="confirmed-badge">✓ ร้านยืนยันแล้ว ฿${confirmedPrice}</span>`:'<span class="price-note">ต้องให้ร้านตรวจสอบและยืนยันราคาอีกครั้ง</span>'}</p></div>
+      <div class="offer-price"><strong>${confirmedPrice?'฿'+confirmedPrice:'ประมาณ ฿'+shop.price}</strong><button onclick="closeModal('resultModal');openChat('${shop.name}')">${confirmedPrice?'ดูแชท':'ขอให้ร้านยืนยันราคา'}</button><button class="accept-button" ${confirmedPrice?'':'disabled'} onclick="startShipping('${shop.name}',${shop.price})">${confirmedPrice?'ขายให้ร้านนี้':'รอร้านยืนยัน'}</button></div>
+    </div>`;
+  }).join('');
 
   document.getElementById('resultLoading').classList.add('hidden');
   document.getElementById('resultContent').classList.remove('hidden');
@@ -949,7 +1143,13 @@ function showShopDetail(name,text,price){
 }
 
 function openChat(name){
+  currentChatShop=name;
   document.getElementById('chatShopName').textContent=name;
+  const messages=document.getElementById('chatMessages');
+  const confirmedPrice=confirmedOffers[name];
+  messages.innerHTML=confirmedPrice
+    ? `<div class="bubble them">ร้านตรวจสอบข้อมูลแล้ว และยืนยันรับซื้อสินค้านี้ที่ราคา <b>฿${confirmedPrice}</b></div><div class="confirm-price-box shop-confirmed"><span>✓</span><span><b>ร้านยืนยันราคาแล้ว</b><br>สามารถดำเนินการขายและเลือกวันนัดรับได้</span></div><button class="evaluate-button" onclick="closeModal('chatModal');startShipping('${name}',${confirmedPrice})">ขายให้ร้านนี้</button>`
+    : '<div class="bubble them">สวัสดีค่ะ ส่งรายละเอียดหรือรูปสินค้าให้ร้านตรวจสอบเพิ่มเติมได้เลยนะคะ หลังตรวจสอบแล้วร้านจะยืนยันราคาสุดท้ายให้อีกครั้งค่ะ</div>';
   openModal('chatModal');
 }
 function sendChat(){
@@ -961,9 +1161,13 @@ function sendChat(){
   input.value='';
   messages.scrollTop=messages.scrollHeight;
   setTimeout(()=>{
-    messages.insertAdjacentHTML('beforeend','<div class="bubble them">ได้รับข้อมูลแล้วค่ะ ร้านจะตรวจสอบและยืนยันราคาให้อีกครั้งนะคะ</div>');
+    const estimated=latestOfferPrices[currentChatShop] || 100;
+    const finalPrice=Math.max(10,Math.round(estimated*0.96));
+    confirmedOffers[currentChatShop]=finalPrice;
+    messages.insertAdjacentHTML('beforeend',`<div class="bubble them">ร้านตรวจสอบรายละเอียดแล้ว และยืนยันรับซื้อที่ราคา <b>฿${finalPrice}</b> ค่ะ</div><div class="confirm-price-box shop-confirmed"><span>✓</span><span><b>ร้านยืนยันราคาแล้ว</b><br>ปุ่มขายจะถูกปลดล็อกหลังจากร้านคอนเฟิร์มเท่านั้น</span></div><button class="evaluate-button" onclick="closeModal('chatModal');startShipping('${currentChatShop}',${finalPrice})">ขายให้ร้านนี้</button>`);
     messages.scrollTop=messages.scrollHeight;
-  },600);
+    showToast('ร้านยืนยันราคาแล้ว สามารถกดขายได้');
+  },800);
 }
 document.getElementById('chatInput').addEventListener('keydown',e=>{if(e.key==='Enter')sendChat()});
 
